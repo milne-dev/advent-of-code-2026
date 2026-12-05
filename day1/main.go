@@ -1,7 +1,14 @@
 package main
 
-import "fmt"
+import (
+	utils "aoc2026"
+	"fmt"
+)
 
 func main() {
-	fmt.Println("hello world")
+	fmt.Println(PartOne(utils.ReadInputString()))
+}
+
+func PartOne(input string) int {
+	return 0
 }
