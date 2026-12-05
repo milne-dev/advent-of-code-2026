@@ -2,8 +2,7 @@ package main
 
 import "testing"
 
-func TestPartOne(t *testing.T) {
-	input := `57
+var input = `57
 57
 55
 57
@@ -25,9 +24,18 @@ func TestPartOne(t *testing.T) {
 43
 76`
 
+func TestPartOne(t *testing.T) {
 	want := 186276
 	got := PartOne(input)
 	if want != got {
 		t.Errorf(`PartOne() want %v, got %v`, want, got)
+	}
+}
+
+func TestPartTwo(t *testing.T) {
+	want := 193050
+	got := PartTwo(input)
+	if want != got {
+		t.Errorf(`PartTwo() want %v, got %v`, want, got)
 	}
 }

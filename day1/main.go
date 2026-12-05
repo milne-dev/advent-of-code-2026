@@ -9,7 +9,7 @@ import (
 )
 
 func main() {
-	fmt.Println(PartOne(utils.ReadInputString()))
+	fmt.Println(PartTwo(utils.ReadInputString()))
 }
 
 type rec struct {
@@ -36,6 +36,38 @@ func PartOne(input string) int {
 
 		r, _ := h.Peek()
 		if f > r.f {
+			h.Push(rec{n, f})
+			h.Pop()
+		}
+	}
+
+	ans := 1
+	for _, r := range h.Values() {
+		ans *= r.n
+	}
+	return ans
+}
+
+func PartTwo(input string) int {
+	lines := utils.StringLines(input)
+	m := make(map[int]int)
+	for _, line := range lines {
+		n, _ := strconv.Atoi(line)
+		m[n]++
+	}
+
+	h := binaryheap.NewWith(func(a, b rec) int {
+		return b.f - a.f
+	})
+
+	for n, f := range m {
+		if h.Size() < 3 {
+			h.Push(rec{n, f})
+			continue
+		}
+
+		r, _ := h.Peek()
+		if f < r.f {
 			h.Push(rec{n, f})
 			h.Pop()
 		}
