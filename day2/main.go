@@ -1,13 +1,13 @@
 package main
 
 import (
-	utils "aoc2026"
+	"aoc2026/util"
 	"fmt"
 	"slices"
 )
 
 func main() {
-	fmt.Println(PartTwo(utils.ReadInputString()))
+	fmt.Println(PartTwo(util.ReadInputString()))
 }
 
 // roygbv

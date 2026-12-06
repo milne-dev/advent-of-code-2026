@@ -1,7 +1,7 @@
 package main
 
 import (
-	utils "aoc2026"
+	"aoc2026/util"
 	"fmt"
 	"strconv"
 
@@ -9,7 +9,7 @@ import (
 )
 
 func main() {
-	fmt.Println(PartTwo(utils.ReadInputString()))
+	fmt.Println(PartTwo(util.ReadInputString()))
 }
 
 type rec struct {
@@ -17,7 +17,7 @@ type rec struct {
 }
 
 func PartOne(input string) int {
-	lines := utils.StringLines(input)
+	lines := util.StringLines(input)
 	m := make(map[int]int)
 	for _, line := range lines {
 		n, _ := strconv.Atoi(line)
@@ -49,7 +49,7 @@ func PartOne(input string) int {
 }
 
 func PartTwo(input string) int {
-	lines := utils.StringLines(input)
+	lines := util.StringLines(input)
 	m := make(map[int]int)
 	for _, line := range lines {
 		n, _ := strconv.Atoi(line)
