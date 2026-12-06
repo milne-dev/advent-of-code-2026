@@ -22,3 +22,19 @@ func TestPartOne(t *testing.T) {
 		}
 	}
 }
+
+func TestPartTwo(t *testing.T) {
+	a := []testrec{
+		{"rybryb", 32},
+		{"vrvbvg", 33},
+		{"groovyyoyo", 55},
+		{"roygbvroygbvroygbv", 103},
+	}
+
+	for _, c := range a {
+		got := PartTwo(c.input)
+		if c.want != got {
+			t.Errorf(`PartTwo() want %v, got %v`, c.want, got)
+		}
+	}
+}

@@ -3,10 +3,11 @@ package main
 import (
 	utils "aoc2026"
 	"fmt"
+	"slices"
 )
 
 func main() {
-	fmt.Println(PartOne(utils.ReadInputString()))
+	fmt.Println(PartTwo(utils.ReadInputString()))
 }
 
 // roygbv
@@ -68,6 +69,51 @@ func PartOne(input string) int {
 	for i := range input {
 		ans += int(dist[pos][input[i]])
 		pos = input[i]
+	}
+
+	return ans
+}
+
+type rec struct {
+	char byte
+	dist int
+}
+
+var dist2 = map[byte][]rec{}
+
+func init() {
+	for k, v := range dist {
+		for k2, v2 := range v {
+			dist2[k] = append(dist2[k], rec{
+				char: k2,
+				dist: int(v2),
+			})
+		}
+		slices.SortFunc(dist2[k], func(a, b rec) int {
+			return b.dist - a.dist
+		})
+	}
+}
+
+func PartTwo(input string) int {
+	pos := byte('r')
+	var ans int
+
+	f := make(map[byte]int)
+
+	for i := range input {
+		f[input[i]]++
+	}
+
+	for range input {
+		for _, r := range dist2[pos] {
+			if f[r.char] > 0 {
+				f[r.char]--
+				pos = r.char
+				ans += r.dist
+				break
+			}
+		}
 	}
 
 	return ans
