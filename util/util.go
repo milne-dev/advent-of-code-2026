@@ -6,6 +6,11 @@ import (
 	"strings"
 )
 
+type TestRec struct {
+	Input string
+	Want  int
+}
+
 func ReadInputString() string {
 	b, err := os.ReadFile("input.txt")
 	if err != nil {
