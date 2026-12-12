@@ -76,3 +76,7 @@ func isMatch(code, pattern string) bool {
 	}
 	return true
 }
+
+func PartTwo(input string) int {
+	return 0
+}
