@@ -3,6 +3,7 @@ package main
 import (
 	"aoc2026/util"
 	"fmt"
+	"strings"
 )
 
 const maxLen = 8
@@ -29,7 +30,7 @@ func init() {
 }
 
 func main() {
-	fmt.Println(PartOne(util.ReadInputString()))
+	fmt.Println(PartTwo(strings.Join(strings.Fields(util.ReadInputString()), "")))
 }
 
 func PartOne(input string) int {
@@ -78,5 +79,32 @@ func isMatch(code, pattern string) bool {
 }
 
 func PartTwo(input string) int {
-	return 0
+	for patLen := 1; patLen < len(input); patLen++ {
+		if genPatAndMatch(make([]byte, patLen), 0, input) {
+			return patLen
+		}
+
+	}
+	return len(input)
+}
+
+func genPatAndMatch(pat []byte, i int, input string) bool {
+	if i == len(pat) {
+		return isMatch(input, string(pat))
+	}
+
+	if input[i] != '?' {
+		pat[i] = input[i]
+		return genPatAndMatch(pat, i+1, input)
+	}
+
+	// lookahead
+	for k := i + len(pat); k < len(input); k += len(pat) {
+		if input[k] != '?' {
+			pat[i] = input[k]
+			break
+		}
+	}
+
+	return genPatAndMatch(pat, i+1, input)
 }
