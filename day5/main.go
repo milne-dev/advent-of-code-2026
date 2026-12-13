@@ -8,7 +8,7 @@ import (
 )
 
 func main() {
-	fmt.Println(PartOne(util.ReadInputString()))
+	fmt.Println(PartTwo(util.ReadInputString()))
 }
 
 type Operation int
@@ -114,6 +114,51 @@ func search(ops []OpRec, cur, used, desired int, m map[int]bool) {
 			search(ops, n, used+1, desired, m)
 		case OpBackspace:
 			search(ops, cur/10, used+1, desired, m)
+		}
+	}
+}
+
+func PartTwo(input string) int {
+	m := make(map[int]bool)
+	searchp2(parseOps(input), 0, m)
+	var ans int
+	for n := range m {
+		ans += n
+	}
+	return ans
+}
+
+const MAX_CAND = 9999
+
+func searchp2(ops []OpRec, cur int, m map[int]bool) {
+	if cur > MAX_CAND || m[cur] {
+		return
+	}
+
+	m[cur] = true
+
+	for _, o := range ops {
+		switch o.Op {
+		case OpDigit:
+			searchp2(ops, cur*10+o.Args[0], m)
+		case OpMultiply:
+			searchp2(ops, cur*o.Args[0], m)
+		case OpDivide:
+			searchp2(ops, cur/o.Args[0], m)
+		case OpReplace:
+			bs := []byte(strconv.Itoa(cur))
+			for i := range bs {
+				if int(bs[i]-'0') == o.Args[0] {
+					bs[i] = byte(o.Args[1] + '0')
+				}
+			}
+			n, _ := strconv.Atoi(string(bs))
+			searchp2(ops, n, m)
+		case OpOctal:
+			n, _ := strconv.Atoi(strconv.FormatInt(int64(cur), 8))
+			searchp2(ops, n, m)
+		case OpBackspace:
+			searchp2(ops, cur/10, m)
 		}
 	}
 }
